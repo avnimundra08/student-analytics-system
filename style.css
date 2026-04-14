@@ -1,0 +1,302 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+  display: flex;
+  height: 100vh;
+  background: #f4f7fb;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 220px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #4facfe;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.sidebar button:hover {
+  background: #00c6ff;
+}
+
+/* ================= MAIN ================= */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  padding: 10px;
+  width: 250px;
+  margin-right: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.search-box button {
+  padding: 10px 15px;
+  background: #4facfe;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ================= CARDS ================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ================= CHARTS ================= */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.chart-box {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+canvas {
+  width: 100% !important;
+  height: 300px !important;
+}
+
+/* ================= LOGIN & SIGNUP ================= */
+#loginPage, #signupPage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+/* BACKGROUNDS */
+#loginPage {
+  background: linear-gradient(135deg, #b3eaf4, #a6e0ff);
+}
+
+#signupPage {
+  background: linear-gradient(135deg, #81e5f0, #81d8e6);
+}
+
+/* CARD */
+.login-box {
+  width: 90%;
+  max-width: 360px;
+  padding: 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TITLE */
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* INPUT */
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.login-box input:focus {
+  border-color: #a3fcff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 193, 246, 0.2);
+}
+
+/* BUTTON */
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  background: #2563eb;
+}
+
+/* SIGNUP BUTTON COLOR */
+#signupPage .login-box button {
+  background: #059669;
+}
+
+#signupPage .login-box button:hover {
+  background: #047857;
+}
+
+/* LINKS */
+.link {
+  margin-top: 10px;
+  display: block;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* MESSAGE */
+#loginMsg, #signupMsg {
+  margin-top: 10px;
+  font-size: 14px;
+  color: red;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .search-box button {
+    width: 100%;
+  }
+
+  .login-box {
+    padding: 20px;
+  }
+}
+
+#profileList {
+  text-align: left;
+  margin-top: 10px;
+  width: 100%;
+}
+#profileList div {
+  display: block;
+}
+#profileList {
+  display: block;
+  width: 100%;
+  text-align: left;
+  float: none;
+  clear: both;
+}
+.main {
+  display: block;
+}
+
+select, button {
+  padding:8px;
+  margin:5px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+button {
+  background:#4da3ff;
+  color:white;
+  cursor:pointer;
+}
+
+.card strong {
+  display:block;
+  font-size:18px;
+  margin-top:5px;
+}

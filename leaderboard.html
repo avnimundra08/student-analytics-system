@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaderboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      background: #f4f6fb;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #1e293b;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .sidebar button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      background: #3b82f6;
+      border: none;
+      color: white;
+      border-radius: 8px;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+    }
+
+    .rank1 { background: gold; }
+    .rank2 { background: silver; }
+    .rank3 { background: #cd7f32; }
+
+  </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>Dashboard</h2>
+  <button onclick="window.location.href='index.html'">⬅ Back</button>
+</div>
+
+<div class="main">
+
+  <h1>Leaderboard 🏆</h1>
+
+  <div id="leaderboard"></div>
+
+</div>
+
+<script>
+
+async function loadLeaderboard(){
+
+  let res = await fetch("http://localhost:5000/students");
+  let students = await res.json();
+
+  // sort by marks
+  students.sort((a,b)=> b.marks - a.marks);
+
+  let box = document.getElementById("leaderboard");
+  box.innerHTML = "";
+
+  students.forEach((s,i)=>{
+
+    let cls = "";
+    let medal = "";
+
+    if(i===0){ cls="rank1"; medal="🥇"; }
+    else if(i===1){ cls="rank2"; medal="🥈"; }
+    else if(i===2){ cls="rank3"; medal="🥉"; }
+
+    box.innerHTML += `
+      <div class="card ${cls}">
+        <span>${medal} ${i+1}. ${s.name}</span>
+        <span>${s.marks}%</span>
+      </div>
+    `;
+  });
+}
+
+window.onload = loadLeaderboard;
+
+</script>
+
+</body>
+</html>

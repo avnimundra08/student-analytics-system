@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Details</title>
+  <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Student Details</h1>
+
+ <!-- ✅ ADD STUDENT FORM -->
+<div class="form">
+
+  <input type="text" id="name" placeholder="Student Name">
+  <input type="number" id="marks" placeholder="Marks %">
+  <input type="number" id="attendance" placeholder="Attendance %">
+  <input type="number" id="assignments" placeholder="Assignments %">
+
+  <input id="math" placeholder="Math Marks">
+  <input id="physics" placeholder="Physics Marks">
+  <input id="chemistry" placeholder="Chemistry Marks">
+  <input id="bio" placeholder="Bio Marks">
+  <input id="english" placeholder="English Marks">
+
+  <input type="date" id="dob">
+  <input type="text" id="father" placeholder="Father Name">
+  <input type="text" id="mother" placeholder="Mother Name">
+  <input type="text" id="phone" placeholder="Phone">
+  <input type="text" id="altPhone" placeholder="Alt Phone">
+  <input type="text" id="address" placeholder="Address">
+
+  <button type="button" onclick="addStudent()">Add Student</button>
+
+</div>
+
+  <!-- TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Attendance</th>
+        <th>Assignments</th>
+        <th>Result</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+
+  <!-- BACK BUTTON -->
+  <button class="back" onclick="goBack()">⬅ Back to Dashboard</button>
+
+
+</div>
+
+<!-- ✅ CORRECT SCRIPT ORDER -->
+
+<script src="student.js"></script>
+
+<script>
+
+const students = getStudents();
+
+let table = document.getElementById("studentTable");
+
+// ✅ duplicate rows fix
+table.innerHTML = "";
+
+students.forEach((s, index) => {
+
+  let result = s.marks >= 40 ? "Pass" : "Fail";
+
+  let row = `
+    <tr>
+      <td>${s.name}</td>
+      <td>${s.marks}</td>
+      <td>${s.attendance}</td>
+      <td>${s.assignments}</td>
+      <td>${result}</td>
+      <td>
+        <button onclick="deleteStudent(${index})">Delete</button>
+      </td>
+    </tr>
+  `;
+
+  table.innerHTML += row;
+});
+
+// ✅ FIXED DELETE FUNCTION
+async function deleteStudent(id){
+
+  if(!confirm("Delete this student?")) return;
+
+  try {
+
+    let res = await fetch(`http://localhost:5000/delete-student/${id}`,{
+      method:"DELETE"
+    });
+
+    let data = await res.json();
+
+    if(data.success){
+      loadStudents();
+    } else {
+      alert("Delete failed");
+    }
+
+  } catch(err){
+    console.log(err);
+    alert("Server error");
+  }
+}
+
+// BACK same as tera
+function goBack(){
+  window.location.href = "index.html";
+}
+
+function saveStudent() {
+  let name = document.getElementById("name").value;
+  let marks = document.getElementById("marks").value;
+  let attendance = document.getElementById("attendance").value;
+
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+
+  students.push({
+    name: name,
+    marks: marks,
+    attendance: attendance
+  });
+
+  localStorage.setItem("students", JSON.stringify(students));
+
+  alert("Student Added Successfully!");
+}
+
+
+</script>
+
+</body>
+</html>
