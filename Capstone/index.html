@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginPage" style="position:fixed;top:0;left:0;width:100%;height:100vh;display:flex;justify-content:center;align-items:center;z-index:9999;">
+  <div style="width:300px;background:white;padding:25px;border-radius:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+
+    <h2>Admin Login</h2>
+
+    <input id="loginEmail" placeholder="Email" style="width:100%;padding:10px;margin:10px 0;">
+    <input id="loginPass" type="password" placeholder="Password" style="width:100%;padding:10px;margin:10px 0;">
+
+    <button onclick="login()" style="width:100%;padding:10px;background:#4facfe;color:white;border:none;border-radius:6px;">
+      Login
+    </button>
+
+    <p onclick="openSignup()" style="color:blue;cursor:pointer;margin-top:10px;">
+      New Admin? Signup
+    </p>
+
+    <p id="loginMsg"></p>
+  </div>
+</div>
+
+<!-- ================= SIGNUP ================= -->
+<div id="signupPage" style="display:none;position:fixed;top:0;left:0;width:100%;height:100vh;justify-content:center;align-items:center;z-index:9999;">
+  <div style="width:300px;background:white;padding:25px;border-radius:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+
+    <h2>Admin Signup</h2>
+
+    <input id="name" placeholder="Name" style="width:100%;padding:10px;margin:10px 0;">
+    <input id="email" placeholder="Email" style="width:100%;padding:10px;margin:10px 0;">
+    <input id="phone" placeholder="Mobile Number" style="width:100%;padding:10px;margin:10px 0;">
+    <input id="password" type="password" placeholder="Password" style="width:100%;padding:10px;margin:10px 0;">
+    <input id="confirm" type="password" placeholder="Confirm Password" style="width:100%;padding:10px;margin:10px 0;">
+
+    <button onclick="signup()" style="width:100%;padding:10px;background:#4facfe;color:white;border:none;border-radius:6px;">
+      Signup
+    </button>
+
+    <p onclick="openLogin()" style="color:blue;cursor:pointer;margin-top:10px;">
+      Already user? Login
+    </p>
+
+    <p id="signupMsg"></p>
+  </div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Dashboard</h2>
+
+  <button onclick="openStudentDetails()">Student Details</button>
+  <button onclick="openBatchDetails()">Batch Details</button>
+  <button onclick="window.location.href='profile.html'">Student Profile</button>
+  <button onclick="window.location.href='leaderboard.html'">Leaderboard</button>
+  <button onclick="window.location.href='comparison.html'">Performance Analysis</button>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <h1>Student Analytics Dashboard</h1>
+
+  <div class="search-box">
+    <input type="text" id="searchName" placeholder="Enter student name">
+    <button onclick="searchStudent()">Search</button>
+  </div>
+
+  <p id="searchMsg"></p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Marks</h3>
+      <p id="marksVal">0%</p>
+    </div>
+
+    <div class="card">
+      <h3>Attendance</h3>
+      <p id="attVal">0%</p>
+    </div>
+
+    <div class="card">
+      <h3>Assignments</h3>
+      <p id="assVal">0%</p>
+    </div>
+
+    <div class="card">
+      <h3>Predicted Result</h3>
+      <p id="result">0%</p>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts">
+    <div class="chart-box">
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+// 🔐 CHECK LOGIN
+window.addEventListener("load", function () {
+  let isLoggedIn = localStorage.getItem("isLoggedIn");
+
+  if (isLoggedIn === "true") {
+    document.getElementById("loginPage").style.display = "none";
+  } else {
+    document.getElementById("loginPage").style.display = "flex";
+  }
+});
+
+// SWITCH
+function openSignup() {
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("signupPage").style.display = "flex";
+}
+
+function openLogin() {
+  document.getElementById("signupPage").style.display = "none";
+  document.getElementById("loginPage").style.display = "flex";
+}
+
+// ✅ SIGNUP
+async function signup() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+  let pass = document.getElementById("password").value;
+  let confirm = document.getElementById("confirm").value;
+
+  if (!name || !email || !phone || !pass || !confirm) {
+    signupMsg.innerText = "Fill all fields!";
+    return;
+  }
+
+  if (pass !== confirm) {
+    signupMsg.innerText = "Passwords not match!";
+    return;
+  }
+
+  let res = await fetch("http://localhost:5000/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, phone, password: pass })
+  });
+
+  let data = await res.json();
+
+  if (data.success) {
+    signupMsg.innerText = "Signup successful ✅";
+    setTimeout(openLogin, 1000);
+  } else {
+    signupMsg.innerText = "User already exists ❌";
+  }
+}
+
+// ✅ LOGIN
+async function login() {
+  let email = document.getElementById("loginEmail").value;
+  let pass = document.getElementById("loginPass").value;
+
+  if (!email || !pass) {
+    loginMsg.innerText = "Fill all fields!";
+    return;
+  }
+
+  let res = await fetch("http://localhost:5000/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password: pass })
+  });
+
+  let data = await res.json();
+
+  if (data.success) {
+    localStorage.setItem("isLoggedIn", "true");
+    document.getElementById("loginPage").style.display = "none";
+  } else {
+    loginMsg.innerText = "Invalid login ❌";
+  }
+}
+
+// LOGOUT
+function logout() {
+  localStorage.removeItem("isLoggedIn");
+  location.reload();
+}
+
+</script>
+
+<!-- ✅ YOUR MAIN LOGIC FILE -->
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<style>
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#a4edff;
+  font-family:sans-serif;
+}
+.box{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  width:320px;
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#086d71;
+  color:white;
+  border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Signup</h2>
+
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="confirm" type="password" placeholder="Confirm Password">
+
+<button onclick="signup()">Signup</button>
+
+<p>Already user? <a href="login.html">Login</a></p>
+
+<p id="msg"></p>
+</div>
+
+<script>
+function signup(){
+  let name=name.value;
+  let email=email.value;
+  let pass=password.value;
+  let confirm=confirm.value;
+
+  if(pass!==confirm){
+    msg.innerText="Passwords not match!";
+    return;
+  }
+
+  let user={name,email,password:pass};
+
+  localStorage.setItem("user",JSON.stringify(user));
+
+  alert("Signup success");
+  window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>
